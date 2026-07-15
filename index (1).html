@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamza Ghaffar · Mental Health Virtual Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F0E6;
+    --paper-deep:#EAE3CF;
+    --card:#FBF9F2;
+    --ink:#22261F;
+    --ink-soft:#565C4E;
+    --ink-faint:#8B8F80;
+    --teal:#26443F;
+    --teal-deep:#182E2A;
+    --mauve:#8C5B5A;
+    --mauve-deep:#6C4342;
+    --mauve-tint:#EFE1DC;
+    --line:#CFC6AC;
+    --font-display:'Newsreader', serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.6;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+  @media (max-width:640px){.wrap{padding:0 20px;}}
+
+  /* -------- Folder tab nav -------- */
+  nav.tabs{
+    position:sticky;top:0;z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  nav.tabs .wrap{
+    display:flex;align-items:flex-end;gap:6px;
+    padding-top:14px;overflow-x:auto;
+  }
+  nav.tabs a{
+    font-family:var(--font-mono);
+    font-size:12px;letter-spacing:.04em;
+    text-transform:uppercase;text-decoration:none;
+    color:var(--ink-soft);
+    background:var(--paper-deep);
+    border:1px solid var(--line);
+    border-bottom:none;
+    padding:9px 16px 10px;
+    border-radius:6px 6px 0 0;
+    white-space:nowrap;
+    transition:background .15s ease,color .15s ease;
+  }
+  nav.tabs a:hover{background:var(--card);color:var(--ink);}
+  nav.tabs a.brand{
+    font-family:var(--font-display);font-style:italic;font-size:15px;
+    background:none;border:none;color:var(--ink);margin-right:auto;padding-left:0;
+  }
+
+  section{padding:88px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .eyebrow{
+    font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--mauve-deep);margin:0 0 14px;
+  }
+  h1,h2,h3{font-family:var(--font-display);font-weight:500;margin:0;color:var(--ink);}
+  h2{font-size:34px;letter-spacing:-.01em;}
+  p{margin:0 0 1em;color:var(--ink-soft);}
+  .lede{font-size:18px;max-width:640px;}
+
+  /* -------- Hero -------- */
+  .hero{padding-top:64px;}
+  .hero .wrap{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;
+  }
+  @media (max-width:860px){.hero .wrap{grid-template-columns:1fr;}}
+  .hero h1{font-size:46px;line-height:1.12;letter-spacing:-.015em;margin-bottom:20px;}
+  .hero h1 em{font-style:italic;color:var(--mauve-deep);}
+  .hero .lede{margin-bottom:32px;}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--font-mono);font-size:13px;letter-spacing:.02em;
+    padding:13px 22px;border-radius:4px;text-decoration:none;
+    display:inline-block;transition:transform .12s ease, background .15s ease;
+  }
+  .btn-primary{background:var(--teal);color:var(--paper);}
+  .btn-primary:hover{background:var(--teal-deep);}
+  .btn-ghost{border:1px solid var(--ink);color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper);}
+  .btn:active{transform:scale(.98);}
+
+  /* Intake card signature element */
+  .intake-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:2px;
+    box-shadow:6px 6px 0 var(--paper-deep);
+    padding:30px 30px 26px;
+    position:relative;
+    transform:rotate(1.2deg);
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .intake-card{animation:settle .7s ease-out both;}
+    @keyframes settle{from{opacity:0;transform:rotate(4deg) translateY(14px);}to{opacity:1;transform:rotate(1.2deg) translateY(0);}}
+  }
+  .intake-card .clip{
+    position:absolute;top:-14px;left:28px;width:34px;height:46px;
+    border:3px solid var(--ink-faint);border-radius:16px 16px 4px 4px;
+    border-bottom:none;
+  }
+  .intake-card .head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:18px;
+  }
+  .intake-card .head span{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--ink-faint);text-transform:uppercase;}
+  .field{margin-bottom:14px;}
+  .field label{
+    display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--ink-faint);margin-bottom:4px;
+  }
+  .field .val{
+    font-family:var(--font-display);font-size:17px;color:var(--ink);
+    border-bottom:1px dotted var(--line);padding-bottom:6px;
+  }
+  .stamp{
+    position:absolute;bottom:22px;right:24px;
+    border:2px solid var(--mauve);color:var(--mauve-deep);
+    font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;
+    padding:6px 10px;border-radius:3px;transform:rotate(-6deg);
+    text-transform:uppercase;
+  }
+
+  /* -------- About / stamps -------- */
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;}
+  @media (max-width:860px){.about-grid{grid-template-columns:1fr;}}
+  .stamp-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;}
+  @media (max-width:520px){.stamp-list{grid-template-columns:1fr;}}
+  .stamp-item{
+    border:1px solid var(--line);background:var(--card);
+    padding:16px 16px 14px;border-radius:3px;
+  }
+  .stamp-item .sk{font-family:var(--font-mono);font-size:11px;color:var(--mauve-deep);letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:6px;}
+  .stamp-item p{margin:0;font-size:14px;color:var(--ink-soft);}
+
+  /* -------- Services -------- */
+  .pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px;}
+  @media (max-width:860px){.pkg-grid{grid-template-columns:1fr;}}
+  .pkg{
+    background:var(--card);border:1px solid var(--line);border-radius:3px;
+    padding:28px 26px;display:flex;flex-direction:column;
+  }
+  .pkg.premium{
+    background:var(--card);border:2px solid var(--teal);
+    box-shadow:0 14px 34px rgba(24,46,42,.12);
+  }
+  .pkg.premium .tier{color:var(--teal-deep);opacity:1;}
+  .pkg.premium h3{color:var(--ink);}
+  .pkg.premium p.desc{color:var(--ink-soft);opacity:1;}
+  .pkg.premium li{color:var(--ink-soft);opacity:1;border-top-color:var(--line);}
+  .pkg.premium li::before{border-color:var(--teal);}
+  .pkg.premium .fit{color:var(--teal-deep);opacity:1;}
+  .pkg .tier{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:6px;}
+  .pkg h3{font-size:23px;margin-bottom:10px;}
+  .pkg p.desc{font-size:14px;margin-bottom:18px;}
+  .pkg ul{list-style:none;margin:0 0 24px;padding:0;flex-grow:1;}
+  .pkg li{
+    font-size:14px;color:var(--ink-soft);padding:8px 0 8px 26px;
+    border-top:1px solid var(--line);position:relative;
+  }
+  .pkg li:first-child{border-top:none;}
+  .pkg li::before{
+    content:"";position:absolute;left:0;top:11px;width:13px;height:13px;
+    border:1px solid var(--ink-faint);border-radius:2px;
+  }
+  .pkg .fit{font-family:var(--font-mono);font-size:12px;color:var(--mauve-deep);}
+
+  /* -------- Case files -------- */
+  .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;}
+  @media (max-width:760px){.case-grid{grid-template-columns:1fr;}}
+  .case{
+    background:var(--card);border:1px solid var(--line);border-radius:3px;
+    padding:26px 26px 22px;
+  }
+  .case .fileno{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);letter-spacing:.05em;margin-bottom:10px;display:block;}
+  .case h3{font-size:20px;margin-bottom:10px;}
+  .redact{
+    display:inline-block;background:var(--ink);color:var(--ink);
+    border-radius:2px;height:12px;margin:0 2px;vertical-align:middle;
+  }
+  .case .who{font-size:13px;color:var(--ink-faint);margin-bottom:6px;font-family:var(--font-mono);}
+  .redact-note{
+    font-family:var(--font-mono);font-size:10.5px;letter-spacing:.03em;
+    color:var(--ink-faint);margin:0 0 16px;
+  }
+  .case .row{margin-bottom:10px;}
+  .case .row b{
+    display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--mauve-deep);margin-bottom:3px;font-weight:500;
+  }
+  .case .row span{font-size:14px;color:var(--ink-soft);}
+  .case .stat{
+    margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);
+    font-family:var(--font-mono);font-size:13px;color:var(--teal-deep);
+  }
+
+  /* -------- Experience -------- */
+  .exp-cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:36px;}
+  @media (max-width:860px){.exp-cols{grid-template-columns:1fr;}}
+  .exp-role{border-left:2px solid var(--teal);padding-left:20px;margin-bottom:28px;}
+  .exp-role .when{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-faint);letter-spacing:.04em;}
+  .exp-role h3{font-size:19px;margin:4px 0 8px;}
+  .tag-cloud{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);
+    border:1px solid var(--line);background:var(--card);
+    padding:7px 12px;border-radius:2px;position:relative;padding-left:26px;
+  }
+  .tag::before{
+    content:"";position:absolute;left:9px;top:50%;transform:translateY(-50%);
+    width:9px;height:9px;border:1px solid var(--teal);border-radius:2px;
+  }
+
+  /* -------- Contact -------- */
+  .contact-card{
+    background:var(--teal);color:var(--paper);
+    border-radius:3px;padding:52px 48px;
+    display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;
+  }
+  @media (max-width:760px){.contact-card{grid-template-columns:1fr;padding:36px 28px;}}
+  .contact-card .eyebrow{color:#C9B7A9;}
+  .contact-card h2{color:var(--paper);}
+  .contact-card p{color:#D7DCCE;}
+  .contact-card .btn-primary{background:var(--paper);color:var(--teal-deep);}
+  .contact-card .btn-primary:hover{background:#fff;}
+  .contact-fields{font-family:var(--font-mono);font-size:13px;line-height:2;border-left:1px solid rgba(255,255,255,.25);padding-left:24px;}
+  .contact-fields a{text-decoration:underline;text-underline-offset:3px;}
+
+  footer{padding:32px 0;}
+  footer .wrap{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+    font-family:var(--font-mono);font-size:11.5px;color:var(--ink-faint);
+  }
+</style>
+</head>
+<body>
+
+<nav class="tabs">
+  <div class="wrap">
+    <a class="brand" href="#top">Hamza Ghaffar</a>
+    <a href="#intro">Intro</a>
+    <a href="#services">Services</a>
+    <a href="#cases">Case files</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Mental health virtual assistant</p>
+      <h1>The paperwork runs smoothly.<br><em>So the sessions can too.</em></h1>
+      <p class="lede">Intake, scheduling, insurance, and client communication for mental health practices, handled with discretion and warmth.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Book a consultation</a>
+        <a class="btn btn-ghost" href="#cases">View case files</a>
+      </div>
+    </div>
+    <div class="intake-card">
+      <div class="clip"></div>
+      <div class="head">
+        <span>New client intake</span>
+        <span>Confidential</span>
+      </div>
+      <div class="field"><label>Name</label><div class="val">Hamza Ghaffar</div></div>
+      <div class="field"><label>Role</label><div class="val">Virtual Assistant · Mental Health Practices</div></div>
+      <div class="field"><label>Specialty</label><div class="val">Intake, scheduling & practice support</div></div>
+      <div class="field"><label>Status</label><div class="val">Accepting new practices</div></div>
+      <div class="stamp">Verified &amp; discreet</div>
+    </div>
+  </div>
+</section>
+
+<section id="intro">
+  <div class="wrap about-grid">
+    <div>
+      <p class="eyebrow">About</p>
+      <h2>Admin support that understands what's at stake.</h2>
+      <p class="lede">Over a year of hands-on front-office experience at mental health and psychiatric practices. A missed reminder isn't just a gap. It's a client's first impression of therapy.</p>
+      <p>I work with practices that want their front office to feel as considered as their clinical work.</p>
+    </div>
+    <div>
+      <p class="eyebrow">What that looks like</p>
+      <div class="stamp-list">
+        <div class="stamp-item"><span class="sk">Confidentiality</span><p>Ready to sign your practice's BAA/NDA before handling any patient data.</p></div>
+        <div class="stamp-item"><span class="sk">Tone</span><p>Every touchpoint sounds like your practice.</p></div>
+        <div class="stamp-item"><span class="sk">Systems</span><p>PracticeQ, Practice Fusion &amp; most EHRs.</p></div>
+        <div class="stamp-item"><span class="sk">Judgment</span><p>Knows when a call needs you, and when it doesn't.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <p class="eyebrow">Services</p>
+    <h2>Support that scales with your practice.</h2>
+
+    <div class="pkg-grid">
+      <div class="pkg">
+        <span class="tier">Starter · ~10 hrs/week</span>
+        <h3>Scheduling &amp; Intake</h3>
+        <p class="desc">A few hours a week to keep your calendar and intake running without gaps. Good for testing outsourcing for the first time.</p>
+        <ul>
+          <li>Patient intake processing &amp; form collection</li>
+          <li>Calendar &amp; appointment management</li>
+          <li>Confirmations &amp; reminders</li>
+          <li>Telehealth no-show calls &amp; in-person rescheduling</li>
+        </ul>
+        <span class="fit">Best for: first-time outsourcing</span>
+      </div>
+
+      <div class="pkg">
+        <span class="tier">Growth · ~20 hrs/week</span>
+        <h3>Front Desk, Handled</h3>
+        <p class="desc">Everything in Starter, plus the day-to-day patient and provider communication that keeps things moving.</p>
+        <ul>
+          <li>Insurance coverage guidance for patients</li>
+          <li>Medication refill requests routed to NPs &amp; psychiatrists</li>
+          <li>Controlled substance refill checks (last fill date &amp; days supplied)</li>
+          <li>Email &amp; phone triage</li>
+        </ul>
+        <span class="fit">Best for: growing, busier practices</span>
+      </div>
+
+      <div class="pkg premium">
+        <span class="tier">Comprehensive · Full-time</span>
+        <h3>Dedicated Front Office Partner</h3>
+        <p class="desc">Everything in Growth, plus reporting and outreach that acts like part of your team, not just a task-taker.</p>
+        <ul>
+          <li>Multi-provider scheduling coordination</li>
+          <li>Monthly cancellation/no-show reports for management</li>
+          <li>Patient review outreach to build your online presence</li>
+          <li>Direct working relationship with your NPs &amp; therapists</li>
+        </ul>
+        <span class="fit">Best for: 3+ clinician practices</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <p class="eyebrow">Case files</p>
+    <h2>Real work, two practices.</h2>
+    <p class="redact-note">Anonymized · practice names withheld for HIPAA compliance &amp; client privacy.</p>
+
+    <div class="case-grid">
+      <div class="case">
+        <span class="fileno">File 01 · Combined psychiatric &amp; therapy practice</span>
+        <h3>Front office support through a growth phase</h3>
+        <div class="who">Client: <span class="redact" style="width:120px;" title="Redacted for HIPAA compliance & client privacy"></span> · Psychiatric &amp; therapy practice</div>
+        <div class="row"><b>Problem</b><span>An established practice (over a year old) with a thin online review presence, alongside the day-to-day intake, scheduling, and insurance verification load of a growing patient base.</span></div>
+        <div class="row"><b>Approach</b><span>Handled intake and scheduling, and let patients know upfront whether the practice generally accepted their insurance, with final confirmation left to the verification team so there was no miscommunication. Routed medication refill requests to the NPs and supervising psychiatrist, checking last fill date and days supplied for controlled substances before forwarding. Called patients in the first few minutes of a missed telehealth session as a reminder, and followed up by phone to reschedule in-person no-shows. On my own initiative, started following up with patients after their 2nd or 3rd visit to ask for a Google review, which got the practice's attention.</span></div>
+        <div class="row"><b>Result</b><span>Reviews grew steadily from near zero. Over the 7 months I was there, the practice grew from 5 to 8 licensed NPs and from 3 to 6 therapists.</span></div>
+        <div class="stat">Provider team grew during my time there</div>
+      </div>
+
+      <div class="case">
+        <span class="fileno">File 02 · Psychiatric mental health practice</span>
+        <h3>Keeping up with a fast-growing schedule</h3>
+        <div class="who">Client: <span class="redact" style="width:100px;" title="Redacted for HIPAA compliance & client privacy"></span> · PMHNP practice (therapy &amp; med management)</div>
+        <div class="row"><b>Problem</b><span>A practice adding providers and new patients quickly needed reliable scheduling and intake to keep pace without gaps.</span></div>
+        <div class="row"><b>Approach</b><span>Managed patient scheduling and intake coordination, let patients know whether the practice generally accepted their insurance (pending final verification), and ran the same patient review outreach process after early visits. Tracked cancellations and no-shows with reasons, and compiled a month-end report for the practice manager to improve scheduling workflow.</span></div>
+        <div class="row"><b>Result</b><span>The practice grew from 5 to 8 NPs (and counting) during my time there. New patient demand is now strong enough that the schedule books out 3 to 4 weeks in advance.</span></div>
+        <div class="stat">Schedule now booked 3–4 weeks out</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <p class="eyebrow">Experience</p>
+    <h2>Background &amp; tools.</h2>
+    <div class="exp-cols">
+      <div>
+        <div class="exp-role">
+          <span class="when">7 months</span><h3>Virtual Assistant, Psychiatric &amp; Therapy Practice (US-based)</h3><p>Provided front-office support including patient intake, appointment scheduling, insurance coverage guidance, phone support, and EHR coordination for a combined psychiatric and therapy practice.</p></div><div class="exp-role"><span class="when">7 months</span><h3>Virtual Assistant, Psychiatric Mental Health Practice (US-based)</h3><p>Managed scheduling, client communication, intake coordination, and administrative workflows for a fast-growing PMHNP practice.</p>
+        </div></div>
+      <div>
+        <p class="eyebrow" style="margin-bottom:16px;">Platforms &amp; tools</p>
+        <div class="tag-cloud">
+          <span class="tag">PracticeQ</span>
+          <span class="tag">IntakeQ</span>
+          <span class="tag">Spruce</span>
+          <span class="tag">Headway</span>
+          <span class="tag">RingCentral</span>
+          <span class="tag">Zoom</span>
+          <span class="tag">Microsoft Teams</span>
+          <span class="tag">Outlook</span>
+          <span class="tag">Email Management</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="contact-card">
+      <div>
+        <p class="eyebrow">Get in touch</p>
+        <h2>Let's talk about your practice.</h2>
+        <p>No long sales pitch. Just a short call about what your front office actually needs.</p>
+        <a class="btn btn-primary" href="mailto:hamzaghaffar353@gmail.com">Email me to get started</a>
+      </div>
+      <div class="contact-fields">
+        <div>Email<br><a href="mailto:hamzaghaffar353@gmail.com">hamzaghaffar353@gmail.com</a></div><br>
+        <div>Response time<br>Within one business day</div><br>
+        <div>Availability<br>Now accepting new practices</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Hamza Ghaffar · Mental Health Virtual Assistant</span>
+    <span>Confidential by design. Discreet with every patient, every practice.</span>
+  </div>
+</footer>
+
+</body>
+</html>
